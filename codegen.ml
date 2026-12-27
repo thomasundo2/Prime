@@ -52,8 +52,8 @@ let translate (globals, functions) =
   (* Create a map of global variables after creating each *)
   let global_vars : L.llvalue StringMap.t =
     let global_var m (t, n) =
-      let init = match t with
-        _ -> L.const_int (ltype_of_typ t) 0
+      (* const_null works for every type; const_int is only valid for ints *)
+      let init = L.const_null (ltype_of_typ t)
       in StringMap.add n (L.define_global n init the_module) m in
     List.fold_left global_var StringMap.empty globals in
 

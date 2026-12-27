@@ -1,0 +1,40 @@
+int count;
+lint total;
+string name;
+curve crv;
+pt base;
+
+int setup()
+{
+    count = 3;
+    total = 100000000000000000000l;
+    name = "global";
+    crv = [(5l, 12l) : 13l];
+    base = [2l, 2l] & crv;
+    return 0;
+}
+
+lint get_total()
+{
+    return total;
+}
+
+int main()
+{
+    /* an unassigned global int or lint is 0 */
+    print(count);
+    printl(total);
+
+    /* values set in one function are visible in the others */
+    setup();
+    print(count);
+    printl(total + 1l);
+    printl(get_total());
+    prints(name);
+    printc(crv);
+    printpt(base);
+
+    total = total + total;
+    printl(total);
+    return 0;
+}
