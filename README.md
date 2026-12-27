@@ -57,13 +57,13 @@ Run any of these with `test_file.sh`, for example `./test_file.sh demos/rsa`.
 - `demos/rsa-short`: the same RSA example in fewer lines
 
 # 2026 Update
-In 2026, I (Nikhil) reviewed the original code, fixed 19 issues and grew the test suite from 73 tests to 103. This was done after the course, separately from the team's 2021 submission. Each commit describes the problem, the fix and its tests.
+In 2026, I (Nikhil) reviewed the original code, fixed 20 issues and grew the test suite from 73 tests to 104. This was done after the course, separately from the team's 2021 submission. Each commit describes the problem, the fix and its tests.
 
 - **Large integers:** `lint` math now works inside and after loops and `if` statements, and long loops no longer run out of stack. Fixed negative powers, `tolint` on negative numbers, `x = x`, and `&&` and `||` on very large values.
 - **Points and curves:** fixed some additions that wrongly gave the point at infinity. Each point now keeps its own curve, curves can be passed to functions, and points can be multiplied by zero and negative numbers.
 - **Faster point multiplication:** uses double-and-add, so 256-bit keys are practical. This was considered in 2021 but left out because of the project timeline.
 - **Functions and variables:** global variables can be any type, and `return` works on both sides of an `if` and inside `for` loops.
-- **Built-in functions:** fixed `decode` returning empty strings and `random` changing its seed variable.
+- **Built-in functions:** fixed `decode` returning empty strings, `encode` writing past the end of its buffer for some characters, and `random` changing its seed variable.
 
 **What behaves differently:** a function that might finish without returning a value is now a compiler error, except for `main`. If a function always returns but still gets this error, add a `return` at the end.
 
@@ -95,6 +95,7 @@ Prime is a class project, so don't use it to protect real data. Page numbers are
 - **Strings are ASCII only** (p. 8). Other characters give a compiler error.
 - **`main` must return an `int`.** Prime doesn't check this, and other types can crash.
 - **`&&` and `||` always evaluate both sides.**
+- **Don't change a `lint` or `pt` in the same expression that reads it.** If `bump()` changes `g`, then `g + bump()` uses the new value of `g`. Copy it to another variable first.
 - **Some names clash with the C code.** Don't name a function `sub` or after a C library function such as `malloc`, or name a global variable after a built-in function such as `decode`. Don't name any variable `sret`, which the compiler uses for results.
 
 # Corrections to the Report
