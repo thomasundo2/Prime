@@ -1,0 +1,99 @@
+/* while (1) can only end by returning, so no return is needed after it */
+int smallest_factor(int n)
+{
+    int i;
+    i = 2;
+    while (1) {
+        if (n % i == 0) {
+            return i;
+        }
+        i = i + 1;
+    }
+}
+
+lint power_above(lint n)
+{
+    lint x;
+    x = 1l;
+    while (1) {
+        if (x > n) {
+            return x;
+        }
+        x = x * 2l;
+    }
+}
+
+/* add p until reaching infinity */
+pt last_multiple(pt p)
+{
+    pt sum;
+    sum = p;
+    while (1) {
+        if (sum + p == [-1l, -1l] & [(5l, 12l) : 13l]) {
+            return sum;
+        }
+        sum = sum + p;
+    }
+}
+
+string word(int n)
+{
+    while (1) {
+        if (n > 2) {
+            return "done";
+        }
+        n = n + 1;
+    }
+}
+
+int for_loop(int n)
+{
+    int i;
+    for (i = 0; 1; i = i + 1) {
+        if (i * i > n) {
+            return i;
+        }
+    }
+}
+
+/* the loop is on only one side of the if */
+int one_side(int n)
+{
+    if (n > 10) {
+        while (1) {
+            n = n - 10;
+            if (n < 11) {
+                return n;
+            }
+        }
+    } else {
+        return 0;
+    }
+}
+
+int inner_loop(int n)
+{
+    int i;
+    i = 0;
+    while (1) {
+        while (1) {
+            i = i + 1;
+            if (i * i == n) {
+                return i;
+            }
+        }
+    }
+}
+
+int main()
+{
+    print(smallest_factor(91));
+    printl(power_above(1000000000000l));
+    printpt(last_multiple([2l, 2l] & [(5l, 12l) : 13l]));
+    prints(word(0));
+    print(for_loop(50));
+    print(one_side(37));
+    print(one_side(4));
+    print(inner_loop(49));
+    return 0;
+}

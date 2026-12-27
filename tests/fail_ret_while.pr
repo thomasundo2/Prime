@@ -1,0 +1,16 @@
+int count(int n)
+{
+    /* this loop can end without returning */
+    while (n > 0) {
+        n = n - 1;
+        if (n == 5) {
+            return n;
+        }
+    }
+}
+
+int main()
+{
+    print(count(3));
+    return 0;
+}

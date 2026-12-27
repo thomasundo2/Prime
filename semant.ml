@@ -274,7 +274,9 @@ let check_function func =
       Return _      -> true
     | Block sl      -> List.exists returns sl
     | If(_, b1, b2) -> returns b1 && returns b2
-    | _             -> false (* a loop may not run at all *)
+    (* there is no break, so while (1) can only end by returning *)
+    | While(Lit n, _) | For(_, Lit n, _, _) -> n <> 0
+    | _             -> false (* any other loop may end, or not run at all *)
   in
   if func.name <> "main" && not (returns (Block func.body)) then
     raise (Failure ("function " ^ func.name ^ " may finish without returning a value"));
