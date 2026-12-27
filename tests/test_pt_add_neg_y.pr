@@ -1,0 +1,22 @@
+int main()
+{
+    pt p;
+    pt q;
+    pt r;
+    curve c;
+
+    c = [(0l, 7l) : 43l];
+    p = [2l, 12l] & c;
+    q = [12l, 31l] & c;
+
+    /* y values cancel but x values differ: not inverses */
+    printpt(p + q);
+    printpt(q + p);
+    printpt(27l * p);
+
+    /* true inverses still give infinity */
+    printpt(p + -p);
+    r = [2l, 0l] & [(1l, 0l) : 5l]; /* its own inverse */
+    printpt(r + r);
+    return 0;
+}

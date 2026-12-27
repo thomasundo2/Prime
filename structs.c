@@ -227,12 +227,12 @@ struct point *ptadd(struct point *p1, struct point *p2)
         mpz_mod(p2x, p2->i, mod);
         mpz_mod(p2y, p2->j, mod);
 
-        /* check if they are inverses of one another */
+        /* check if they are inverses of one another: same x, opposite y */
 
         mpz_t neg;
         mpz_init(neg);
         mpz_neg(neg, p2y);
-        if(mpz_congruent_p(p1y, neg, mod))
+        if(mpz_cmp(p1x, p2x) == 0 && mpz_congruent_p(p1y, neg, mod))
         {
             mpz_set_str(p3x, "-1", 10);
             mpz_set_str(p3y, "-1", 10);

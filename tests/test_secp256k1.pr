@@ -1,0 +1,34 @@
+/* secp256k1, the curve used by Bitcoin: y^2 = x^3 + 7 */
+int main()
+{
+    lint p;
+    lint gx;
+    lint gy;
+    lint beta;
+    lint qx;
+    lint qy;
+    curve c;
+    pt g;
+    pt q;
+
+    /* published prime and generator point */
+    p = 115792089237316195423570985008687907853269984665640564039457584007908834671663l;
+    gx = 55066263022277343669578718895168534326250603453777594175500187360389116729240l;
+    gy = 32670510020758816978083085130507043184471273380659243275938904335757337482424l;
+    c = [(0l, 7l) : p];
+    g = [gx, gy] & c;
+
+    printpt(g + g);
+    printpt(g + -g);
+
+    /* beta is a cube root of 1, so beta * gx has the same x^3 as gx.
+       That gives a point q with the opposite y to g but a different x:
+       g + q must not be infinity */
+    beta = 55594575648329892869085402983802832744385952214688224221778511981742606582254l;
+    printl(beta ^ 3l @ p);
+    qx = (beta * gx) % p;
+    qy = p - gy;
+    q = [qx, qy] & c;
+    printpt(g + q);
+    return 0;
+}
