@@ -1,0 +1,21 @@
+int main()
+{
+    lint a;
+    lint b;
+
+    /* multiples of 2^63: the low 63 bits are all zero */
+    a = 2l /\ 63;
+    b = 2l /\ 128;
+
+    print(a && 1l);
+    print(1l && b);
+    print(a && b);
+    print(a || 0l);
+    print(0l || b);
+
+    /* zero is still false */
+    print(a && 0l);
+    print(0l && b);
+    print(0l || 0l);
+    return 0;
+}
