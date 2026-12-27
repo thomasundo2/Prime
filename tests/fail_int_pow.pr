@@ -1,0 +1,5 @@
+int main()
+{
+    print(2 /\ 3); /* lint on lhs expected */
+    return 0;
+}

@@ -1,0 +1,15 @@
+int main()
+{
+    lint base;
+    int n;
+
+    base = 10l;
+    n = 20;
+    printl(2l /\ 3);
+    printl(base /\ n);
+    printl(tolint(n) /\ 2);
+    printl(-2l /\ 3);
+    printl(7l /\ 0);
+    printl(2l /\ 100);
+    return 0;
+}
