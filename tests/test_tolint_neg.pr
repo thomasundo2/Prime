@@ -1,0 +1,31 @@
+lint convert(int n)
+{
+    return tolint(n);
+}
+
+int main()
+{
+    int a;
+    lint b;
+
+    a = -7;
+    printl(tolint(-5));
+    printl(tolint(a));
+    printl(tolint(a + 3));
+    printl(convert(-1));
+
+    /* largest and smallest ints */
+    printl(tolint(2147483647));
+    printl(tolint(-2147483647 - 1));
+
+    /* the result works like any other lint */
+    b = tolint(-5);
+    printl(b + 6l);
+    printl(b * b);
+    print(b < 0l);
+    print(b == -5l);
+
+    printl(tolint(0));
+    printl(tolint(5));
+    return 0;
+}

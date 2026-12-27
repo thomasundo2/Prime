@@ -26,6 +26,7 @@ let translate (globals, functions) =
   (* Get types from the context *)
   let i32_t      = L.i32_type    context
   and i8_t       = L.i8_type     context
+  and i64_t      = L.i64_type    context
   and void_t     = L.void_type   context in
   let string_t   = L.pointer_type (i8_t)
   (* and mpz_t      = L.struct_type context [| (L.i32_type context); (L.i32_type context); (L.pointer_type (L.i64_type context)) |] *)
@@ -69,8 +70,9 @@ let translate (globals, functions) =
       L.function_type i32_t [| L.pointer_type mpz_t; string_t; i32_t |] in
   let linit_func : L.llvalue =
       L.declare_function "__gmpz_init_set_str" linit_t the_module in
+  (* mpz_init_set_si takes a C long, which is 64 bits *)
   let lcast_t : L.lltype = 
-      L.function_type i32_t [| L.pointer_type mpz_t; i32_t |] in
+      L.function_type i32_t [| L.pointer_type mpz_t; i64_t |] in
   let lcast_func : L.llvalue = 
       L.declare_function "__gmpz_init_set_si" lcast_t the_module in
   let linitdup_t : L.lltype =
@@ -511,7 +513,7 @@ let translate (globals, functions) =
       | SCall ("tolint", [e]) -> (* allocate some lint space and init with value *)
           let space = L.build_alloca mpz_t "tmp_lint" builder in
           let ptr   = L.build_in_bounds_gep space [| zero |] "" builder 
-          and e'    = expr builder e in
+          and e'    = L.build_sext (expr builder e) i64_t "tolint_ext" builder in
           ignore(L.build_call lcast_func [| ptr; e' |] "__gmpz_init_set_si" builder); ptr
       | SCall ("random", [e1;e2]) ->
           let rnd = llit_helper "0"
