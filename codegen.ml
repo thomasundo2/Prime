@@ -648,7 +648,9 @@ let translate (globals, functions) =
     (* Add a return if the last block falls off the end *)
     add_terminal builder (match fdecl.styp with
         A.Void -> L.build_ret_void
-      | t -> L.build_ret (L.const_int (ltype_of_typ t) 0))
+      | (A.Lint | A.Point) as t -> (* these return a pointer to the result *)
+          L.build_ret (L.const_null (L.pointer_type (ltype_of_typ t)))
+      | t -> L.build_ret (L.const_null (ltype_of_typ t)))
 
   in
 

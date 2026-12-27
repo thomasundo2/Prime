@@ -1,0 +1,68 @@
+lint bigger(lint a, lint b)
+{
+    if (a > b) {
+        return a;
+    } else {
+        return b;
+    }
+}
+
+pt flip(int yes, pt p)
+{
+    if (yes) {
+        return -p;
+    } else {
+        return p;
+    }
+}
+
+string word(int a)
+{
+    if (a) {
+        return "yes";
+    } else {
+        return "no";
+    }
+}
+
+/* one if inside another */
+lint size(int a)
+{
+    if (a < 10) {
+        return 1l;
+    } else {
+        if (a < 100) {
+            return 2l;
+        } else {
+            return 3l;
+        }
+    }
+}
+
+int sign(int a)
+{
+    if (a < 0) {
+        return -1;
+    } else {
+        return 1;
+    }
+}
+
+int main()
+{
+    pt p;
+    p = [2l, 2l] & [(5l, 12l) : 13l];
+
+    printl(bigger(3l, 8l));
+    printl(bigger(9l, 8l));
+    printpt(flip(1, p));
+    printpt(flip(0, p));
+    prints(word(1));
+    prints(word(0));
+    printl(size(5));
+    printl(size(50));
+    printl(size(500));
+    print(sign(-4));
+    print(sign(4));
+    return 0;
+}
