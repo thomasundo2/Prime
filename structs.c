@@ -86,11 +86,15 @@ struct point *ptmul( mpz_t n, struct point *p1)
     mpz_t i;
     mpz_init(i);
     mpz_abs(i, n);
-    mpz_sub_ui( i, i, (unsigned long) 1);
-    while( mpz_sgn(i) != 0)
+    /* double-and-add: the first bit of i is always 1, so start with p1. For each
+       bit after it, double the product, then add p1 if the bit is 1 */
+    for( long bit = (long) mpz_sizeinbase(i, 2) - 2; bit >= 0; bit-- )
     {
-        product = ptadd(product, p1);
-        mpz_sub_ui( i, i, (unsigned long) 1);
+        product = ptadd(product, product);
+        if( mpz_tstbit(i, bit) )
+        {
+            product = ptadd(product, p1);
+        }
     }
     mpz_clear(i);
     return product;

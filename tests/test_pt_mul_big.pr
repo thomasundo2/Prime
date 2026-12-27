@@ -1,0 +1,40 @@
+/* multiplying points by numbers as large as real private keys */
+int main()
+{
+    lint n;
+    lint alpha;
+    lint beta;
+    pt g;
+    pt q;
+    pt inf;
+
+    /* secp256k1, the curve used by Bitcoin */
+    g = [55066263022277343669578718895168534326250603453777594175500187360389116729240l,
+         32670510020758816978083085130507043184471273380659243275938904335757337482424l]
+        & [(0l, 7l) : 115792089237316195423570985008687907853269984665640564039457584007908834671663l];
+    inf = g + -g;
+
+    /* n is the order of g: n times g is infinity, then it starts again */
+    n = 115792089237316195423570985008687907852837564279074904382605163141518161494337l;
+    print(n * g == inf);
+    print((n - 1l) * g == -g);
+    print((n + 1l) * g == g);
+    print(-n * g == inf);
+
+    /* Diffie-Hellman with 256-bit keys: both sides get the same secret */
+    alpha = 103791257246804423474378605121179869733633825086001740754357631373253716111988l;
+    beta = 75170800843886512508242344209485383021246841262957204941090916357087230203059l;
+    print(alpha * (beta * g) == beta * (alpha * g));
+    print(alpha * g + beta * g == (alpha + beta) * g);
+    print(alpha * g == beta * g);
+    printpt(alpha * g);
+
+    /* a 160-bit key on the curve in demos/dh.pr */
+    q = [771507216262649826170648268565579889907769254176l, 390157510246556628525279459266514995562533196655l]
+        & [(31768908125132550347631746413827693272746955927l,
+            48571406791775727346184082881005620597345426652l) : 785963102379428822376694789446897396207498568951l];
+    alpha = 780283689157241448900772875650837475988369422304l;
+    printpt(alpha * q);
+    print(537l * q + 255l * q == 792l * q);
+    return 0;
+}
