@@ -12,7 +12,8 @@ void encode(mpz_t res, char *in)
     int i;
     outBuf[0] = '\0';
     for (i = 0; i < strlen(in); i++) {
-        int c = (int) in[i];
+        // unsigned so codes above 127 stay positive and fit in 3 digits
+        int c = (unsigned char) in[i];
         char temp[4];
         sprintf(temp, "%03d", c);
         strncat(outBuf, temp, strlen(temp));
