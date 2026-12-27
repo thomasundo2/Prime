@@ -1,0 +1,30 @@
+/* every multiple of a point on y^2 = x^3 + 7 (mod 43) */
+int main()
+{
+    curve c;
+    pt p;
+    pt sum;
+    pt inf;
+    lint k;
+    int right;
+
+    c = [(0l, 7l) : 43l];
+    p = [2l, 12l] & c;
+    inf = p + -p;
+
+    /* k * p must match adding p k times, and -k * p must cancel it */
+    sum = inf;
+    right = 0;
+    for (k = 1l; k <= 31l; k = k + 1l) {
+        sum = sum + p;
+        if (k * p == sum && -k * p + sum == inf) {
+            right = right + 1;
+        }
+        printpt(sum);
+    }
+    print(right);
+
+    /* there are 31 points, so the last one is infinity */
+    print(sum == inf);
+    return 0;
+}

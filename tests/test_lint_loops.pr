@@ -1,0 +1,55 @@
+/* every kind of lint maths inside loops */
+int main()
+{
+    lint total;
+    lint n;
+    lint k;
+    int i;
+    int j;
+
+    /* 30 factorial */
+    total = 1l;
+    for (i = 1; i < 31; i = i + 1) {
+        total = total * tolint(i);
+    }
+    printl(total);
+
+    /* a lint as the counter */
+    total = 0l;
+    n = 100l;
+    while (n > 0l) {
+        total = total + n;
+        n = n - 1l;
+    }
+    printl(total);
+
+    /* a loop in a loop, with an if */
+    total = 0l;
+    for (i = 0; i < 5; i = i + 1) {
+        j = 0;
+        while (j < 5) {
+            if ((i + j) % 2 == 0) {
+                total = total + 3l * tolint(i);
+            } else {
+                total = total - tolint(j) * 2l;
+            }
+            j = j + 1;
+        }
+    }
+    printl(total);
+
+    /* the other operators and functions */
+    for (k = 2l; k < 5l; k = k + 1l) {
+        printl(1000l / k);
+        printl(1000l % k);
+        printl(k /\ 20);
+        printl(-k);
+        printl(!k);
+        printl(k ` 101l);
+        printl(k ^ 50l @ 101l);
+        printl(7l);
+        print(random(k, 10l) < 10l);
+        print(k == 3l);
+    }
+    return 0;
+}

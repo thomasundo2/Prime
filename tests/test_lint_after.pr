@@ -1,0 +1,70 @@
+/* lint maths after ifs and loops */
+lint ten_times_sign(lint a)
+{
+    lint r;
+    if (a < 0l) {
+        r = -1l;
+    } else {
+        r = 1l;
+    }
+    return r * 10l;
+}
+
+/* one more than the first power of 3 above a limit */
+lint past(lint limit)
+{
+    lint x;
+    x = 1l;
+    while (x < limit) {
+        x = x * 3l;
+    }
+    return x + 1l;
+}
+
+lint literal(int n)
+{
+    int i;
+    for (i = 0; i < n; i = i + 1) {
+        if (i == 3) {
+            return 33l;
+        }
+    }
+    return 0l;
+}
+
+int main()
+{
+    lint x;
+    int i;
+
+    printl(ten_times_sign(-5l));
+    printl(ten_times_sign(5l));
+    printl(past(1000l));
+    printl(literal(2));
+    printl(literal(9));
+
+    /* after an if with no else, taken and not taken */
+    x = 5l;
+    if (x > 3l) {
+        x = x + 1l;
+    }
+    printl(x + 1l);
+    if (x > 100l) {
+        x = 0l;
+    }
+    printl(x * 2l);
+
+    /* after a loop, then inside and after another */
+    for (i = 0; i < 3; i = i + 1) {
+        x = x + 10l;
+    }
+    x = x - 1l;
+    printl(x);
+    while (x > 30l) {
+        x = x - 2l;
+    }
+    printl(-x);
+    printl(x ^ 3l @ 1000l);
+    printl(8l);
+    return 0;
+}

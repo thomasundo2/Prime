@@ -297,8 +297,9 @@ let translate (globals, functions) =
     in
 
     (* Helper function to deal with unassigned lint lits
+       Takes the current builder, so the code goes where the lint is used
        Returns: mpz_t pointer to be used for function args *)
-    let llit_helper i =
+    let llit_helper builder i =
       let lstr = L.build_global_stringptr i "string" builder
       and space = L.build_alloca (ltype_of_typ A.Lint) "" builder in
       let calls = ignore(L.build_call linit_func
@@ -317,7 +318,7 @@ let translate (globals, functions) =
     (* Construct code for an expression; return its value *)
     let rec expr builder ((stype, e) : sexpr) = match e with
         SStrlit i     -> L.build_global_stringptr i "string" builder
-      | SLintlit i    -> llit_helper i (* Pointer to new mpz*)
+      | SLintlit i    -> llit_helper builder i (* Pointer to new mpz*)
       | SLit i        -> L.const_int i32_t i
       | SPtlit (i, j, p) -> (* call our struct initialiser passing in loc of initialisation *)
           let e1' = expr builder i
@@ -385,7 +386,7 @@ let translate (globals, functions) =
        * Pass this to Add *)
               let e1' = expr builder e1
               and e2' = expr builder e2
-              and tmp = llit_helper "0" in
+              and tmp = llit_helper builder "0" in
               ignore((match operator with
                        A.Add -> L.build_call ladd_func [| tmp; e1'; e2' |] "__gmpz_add" builder
                      | A.Sub -> L.build_call lsub_func [| tmp; e1'; e2' |] "__gmpz_sub" builder
@@ -461,7 +462,7 @@ let translate (globals, functions) =
               )
       | SUnop(op, ((A.Lint, _) as e)) ->
               let e' = expr builder e 
-              and tmp = llit_helper "0" in
+              and tmp = llit_helper builder "0" in
               ignore(match op with
                 A.Neg -> L.build_call lneg_func [| tmp; e' |] "__gmpz_neg" builder
               | A.Not -> L.build_call lnot_func [| tmp; e' |] "lnot_func" builder 
@@ -483,7 +484,7 @@ let translate (globals, functions) =
               let e1' = expr builder e1
               and e2' = expr builder e2
               and e3' = expr builder e3 
-              and out = llit_helper "0" in
+              and out = llit_helper builder "0" in
               ignore((match o1, o2 with
                   A.Lpw, A.Pmd ->
                       L.build_call lpowmod_func [| out; e1'; e2'; e3' |] "__gmpz_powm" builder
@@ -511,7 +512,7 @@ let translate (globals, functions) =
           L.build_call lprint_func (match e with
             SId s -> [| (L.build_in_bounds_gep (lookup s)
                         [| L.const_int i32_t 0 |] "" builder) |]
-          | SLintlit i -> [| llit_helper i |]
+          | SLintlit i -> [| llit_helper builder i |]
           | _     -> [| expr builder ptr |]) "printl" builder
       | SCall ("tolint", [e]) -> (* allocate some lint space and init with value *)
           let space = L.build_alloca mpz_t "tmp_lint" builder in
@@ -519,7 +520,7 @@ let translate (globals, functions) =
           and e'    = L.build_sext (expr builder e) i64_t "tolint_ext" builder in
           ignore(L.build_call lcast_func [| ptr; e' |] "__gmpz_init_set_si" builder); ptr
       | SCall ("random", [e1;e2]) ->
-          let rnd = llit_helper "0"
+          let rnd = llit_helper builder "0"
           and sed = expr builder e1
           and max = expr builder e2 in 
           ignore(L.build_call l_rand_func [| rnd; sed; max |] "rand_func" builder); rnd

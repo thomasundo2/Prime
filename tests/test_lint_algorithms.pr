@@ -1,0 +1,83 @@
+/* well known algorithms that need lint maths in loops */
+lint gcd(lint a, lint b)
+{
+    lint t;
+    while (b != 0l) {
+        t = a % b;
+        a = b;
+        b = t;
+    }
+    return a;
+}
+
+lint fibonacci(int n)
+{
+    lint a;
+    lint b;
+    lint t;
+    int i;
+    a = 0l;
+    b = 1l;
+    for (i = 0; i < n; i = i + 1) {
+        t = a + b;
+        a = b;
+        b = t;
+    }
+    return a;
+}
+
+/* the same as base ^ e @ m */
+lint power(lint base, lint e, lint m)
+{
+    lint r;
+    r = 1l;
+    while (e > 0l) {
+        if (e % 2l == 1l) {
+            r = (r * base) % m;
+        }
+        base = (base * base) % m;
+        e = e / 2l;
+    }
+    return r;
+}
+
+int is_prime(lint n)
+{
+    lint d;
+    if (n < 2l) {
+        return 0;
+    }
+    for (d = 2l; d * d <= n; d = d + 1l) {
+        if (n % d == 0l) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+int main()
+{
+    lint b;
+    lint e;
+    lint m;
+    lint n;
+
+    printl(gcd(1071l, 462l));
+    printl(gcd(15411671916547527940062634888554533226518912434176l, 170411978002564482242042996682584570148740551950074904576l));
+    printl(fibonacci(300));
+
+    /* 256-bit numbers */
+    b = 71550097498981510091449184925672760473696604218310223457936665346788452315637l;
+    e = 71550097498981510091449184925672760473696604218310223457936665346788452315637l;
+    m = 71550097498981510091449184925672760473696604218310223457936665346788452315637l;
+    printl(power(b, e, m));
+    print(power(b, e, m) == b ^ e @ m);
+
+    /* the primes below 30 */
+    for (n = 0l; n < 30l; n = n + 1l) {
+        if (is_prime(n)) {
+            printl(n);
+        }
+    }
+    return 0;
+}
