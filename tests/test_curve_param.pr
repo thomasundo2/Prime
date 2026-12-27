@@ -1,0 +1,44 @@
+int show(int n, curve c, lint l)
+{
+    print(n);
+    printc(c);
+    printl(l);
+    return 0;
+}
+
+pt make_point(lint x, lint y, curve c)
+{
+    return [x, y] & c;
+}
+
+/* passes its own parameter on to another function */
+pt double_on(curve c, lint x, lint y)
+{
+    pt p;
+    p = make_point(x, y, c);
+    return p + p;
+}
+
+int change(curve c)
+{
+    c = [(1l, 1l) : 7l];
+    printc(c);
+    return 0;
+}
+
+int main()
+{
+    curve crv;
+    crv = [(5l, 12l) : 13l];
+
+    show(1, crv, 7l);
+    show(2, [(0l, 7l) : 43l], 8l);
+    printpt(make_point(2l, 2l, crv));
+    printpt(double_on(crv, 2l, 2l));
+    printpt(double_on([(0l, 7l) : 43l], 2l, 12l));
+
+    /* changing the parameter does not change the caller's curve */
+    change(crv);
+    printc(crv);
+    return 0;
+}

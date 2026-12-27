@@ -534,6 +534,7 @@ let translate (globals, functions) =
 	 let llargs = List.rev (List.map (fun (ty, se) -> match ty with
                               A.Lint -> L.build_load (expr builder (ty, se)) "lint_param" builder
                             | A.Point -> L.build_load (expr builder (ty, se)) "pt_param" builder
+                            | A.Poly -> L.build_load (expr builder (ty, se)) "curve_param" builder
                             | _      -> expr builder (ty, se)) (List.rev args)) in
 	 let result = (match fdecl.styp with
                         A.Void -> ""
