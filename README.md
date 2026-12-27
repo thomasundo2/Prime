@@ -30,7 +30,7 @@ To execute a single .pr file filename.pr use `test_file.sh`. Don't include `.pr`
 ```
 ./test_file.sh filepath/filename
 ```
-If there's a compile error, the first message is the one to read.
+If there's a compiler error, the first message is the one to read.
 
 For more, read the language tutorial and language reference manual in our [Final Report](http://www.cs.columbia.edu/~sedwards/classes/2021/4115-spring/reports/PRIME.pdf)
 
@@ -57,15 +57,15 @@ Run any of these with `test_file.sh`, for example `./test_file.sh demos/rsa`.
 - `demos/rsa-short`: the same RSA example in fewer lines
 
 # 2026 Update
-In 2026, I (Nikhil) reviewed the original code, fixed 19 issues and grew the test suite from 73 tests to 100. This was done after the course, separately from the team's 2021 submission. Each commit describes the problem, the fix and its tests.
+In 2026, I (Nikhil) reviewed the original code, fixed 19 issues and grew the test suite from 73 tests to 103. This was done after the course, separately from the team's 2021 submission. Each commit describes the problem, the fix and its tests.
 
-- **Large integers:** `lint` maths now works inside and after loops and `if` statements, and long loops no longer run out of stack. Fixed negative powers, `tolint` on negative numbers, `x = x`, and `&&` and `||` on very large values.
+- **Large integers:** `lint` math now works inside and after loops and `if` statements, and long loops no longer run out of stack. Fixed negative powers, `tolint` on negative numbers, `x = x`, and `&&` and `||` on very large values.
 - **Points and curves:** fixed some additions that wrongly gave the point at infinity. Each point now keeps its own curve, curves can be passed to functions, and points can be multiplied by zero and negative numbers.
 - **Faster point multiplication:** uses double-and-add, so 256-bit keys are practical. This was considered in 2021 but left out because of the project timeline.
 - **Functions and variables:** global variables can be any type, and `return` works on both sides of an `if` and inside `for` loops.
 - **Built-in functions:** fixed `decode` returning empty strings and `random` changing its seed variable.
 
-**What behaves differently:** a function that might finish without returning a value is now a compile error, except for `main`.
+**What behaves differently:** a function that might finish without returning a value is now a compiler error, except for `main`. If a function always returns but still gets this error, add a `return` at the end.
 
 # Known Limitations
 Prime is a class project, so don't use it to protect real data. Page numbers are PDF pages in the [Final Report](http://www.cs.columbia.edu/~sedwards/classes/2021/4115-spring/reports/PRIME.pdf), for limits that it covers.
@@ -77,12 +77,12 @@ Prime is a class project, so don't use it to protect real data. Page numbers are
 
 ## Memory
 - **Memory is never freed** while a program runs. Garbage collection was out of scope for the original project, and is left as future work.
-- **Very deep recursion can run out of stack,** at tens of thousands of calls.
+- **Deep recursion can run out of stack.** Simple functions can go tens of thousands of calls deep, but one that does a lot of point math may only reach about 5,000.
 
 ## Numbers
 - **`int` literals over 32 bits wrap around** with no warning. The report gives the valid range (p. 7).
 - **Negative powers drop the fraction,** so `2l /\ -1` is 0 and `1l /\ -1` is 1. The report says they "truncate to zero" (p. 12). 0 to a negative power gives 0.
-- **Dividing by zero stops the program** with a "Floating point exception".
+- **Dividing by zero** usually stops the program with a "Floating point exception". Dividing an `int` by a literal 0, as in `7 / 0` or `7 % 0`, gives a meaningless number instead.
 - **A modular inverse that doesn't exist gives 0,** not an error. This is by design (p. 12).
 
 ## Points
@@ -92,10 +92,10 @@ Prime is a class project, so don't use it to protect real data. Page numbers are
 ## Language
 - **Using a variable before giving it a value** is undefined (p. 8 and 9). For a `lint` or `pt`, it can crash the program.
 - **Functions can't return a `curve`.** The report calls this undefined and advises against it (p. 18).
-- **Strings are ASCII only** (p. 8). Other characters give a compile error.
+- **Strings are ASCII only** (p. 8). Other characters give a compiler error.
 - **`main` must return an `int`.** Prime doesn't check this, and other types can crash.
 - **`&&` and `||` always evaluate both sides.**
-- **Some names clash with the C code.** Don't name a function `sub` or after a C library function such as `malloc`, or name a global variable after a built-in function such as `decode`.
+- **Some names clash with the C code.** Don't name a function `sub` or after a C library function such as `malloc`, or name a global variable after a built-in function such as `decode`. Don't name any variable `sret`, which the compiler uses for results.
 
 # Corrections to the Report
 Some examples in the 2021 report don't match how Prime works:
