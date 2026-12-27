@@ -43,6 +43,7 @@ void printpt(struct point *p)
     printc(&p->curve);
 }
 struct point *ptadd(struct point *p1, struct point *p2);
+struct point *ptneg(struct point *p1);
 /*
 char *printpt(struct point p){
 
@@ -69,17 +70,29 @@ struct point *ptmul( mpz_t n, struct point *p1)
  
     Poly( curve, xcoeff, c, mod);*/
 
+    /* 0 times p is infinity, the same as p + -p */
+    if( mpz_sgn(n) == 0 )
+    {
+        return ptadd(p1, ptneg(p1));
+    }
+    /* -n times p is the same as n times -p */
+    if( mpz_sgn(n) < 0 )
+    {
+        p1 = ptneg(p1);
+    }
+
     struct point *product = p1;
     //copy n into new mpz_t
     mpz_t i;
     mpz_init(i);
-    mpz_set(i, n);
+    mpz_abs(i, n);
     mpz_sub_ui( i, i, (unsigned long) 1);
     while( mpz_sgn(i) != 0)
     {
         product = ptadd(product, p1);
         mpz_sub_ui( i, i, (unsigned long) 1);
     }
+    mpz_clear(i);
     return product;
 }
 /*

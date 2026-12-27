@@ -1,0 +1,49 @@
+int main()
+{
+    curve c;
+    pt p;
+    pt inf;
+    pt g;
+    int n;
+
+    c = [(5l, 12l) : 13l];
+    p = [2l, 2l] & c;
+    inf = [-1l, -1l] & c;
+
+    /* 0 times a point is infinity */
+    printpt(0l * p);
+    printpt(p * 0l);
+
+    /* a negative multiple is the inverse of the positive one */
+    printpt(-1l * p);
+    printpt(-3l * p);
+    printpt(p * -8l);
+    n = 3;
+    printpt(tolint(n - 5) * p);
+    print(-3l * p == -(3l * p));
+    print(-3l * p + 3l * p == inf);
+    print(-2l * p + 5l * p == 3l * p);
+
+    /* 8 times this point is infinity, so -8 times is too */
+    printpt(8l * p);
+    printpt(-8l * p);
+    print(-9l * p == -p);
+
+    /* any multiple of infinity is infinity */
+    print(0l * inf == inf);
+    print(-4l * inf == inf);
+    print(4l * inf == inf);
+
+    /* the point itself does not change, and positive multiples still work */
+    printpt(p);
+    printpt(1l * p);
+    printpt(8l * p);
+
+    /* secp256k1, the curve used by Bitcoin */
+    g = [55066263022277343669578718895168534326250603453777594175500187360389116729240l,
+         32670510020758816978083085130507043184471273380659243275938904335757337482424l]
+        & [(0l, 7l) : 115792089237316195423570985008687907853269984665640564039457584007908834671663l];
+    print(-5l * g == -(5l * g));
+    print(-5l * g + 6l * g == g);
+    return 0;
+}
