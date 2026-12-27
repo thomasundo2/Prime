@@ -127,6 +127,21 @@ int lnot_func(mpz_t out, mpz_t in){
     return 0;
 }
 
+/* A negative power is a fraction, and lints drop the fraction, so 2 to the -1 is 0.
+   Only 1 and -1 stay whole: their negative powers equal their positive ones. */
+int pow_func(mpz_t out, mpz_t base, int exp)
+{
+    if(exp < 0 && mpz_cmpabs_ui(base, 1) > 0)
+    {
+        mpz_set_ui(out, 0);
+    }
+    else
+    {
+        mpz_pow_ui(out, base, labs((long) exp));
+    }
+    return(0);
+}
+
 int and_func(mpz_t x, mpz_t y){
     if(mpz_sgn(x) == 0 || mpz_sgn(y) == 0)
     {

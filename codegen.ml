@@ -118,7 +118,7 @@ let translate (globals, functions) =
   let lpow_t : L.lltype =
       L.function_type i32_t [| L.pointer_type mpz_t; L.pointer_type mpz_t; i32_t |] in
   let lpow_func : L.llvalue =
-      L.declare_function "__gmpz_pow_ui" lpow_t the_module in
+      L.declare_function "pow_func" lpow_t the_module in
   let linv_t : L.lltype =
       L.function_type i32_t [| L.pointer_type mpz_t; L.pointer_type mpz_t; 
                                L.pointer_type mpz_t |] in
@@ -394,7 +394,7 @@ let translate (globals, functions) =
                                 builder
                      | A.Mod -> L.build_call lmod_func [| tmp; e1'; e2' |] "__gmpz_tdiv_r" 
                                 builder
-                     | A.Pow -> L.build_call lpow_func [| tmp; e1'; e2' |] "__gmpz_pow_ui" 
+                     | A.Pow -> L.build_call lpow_func [| tmp; e1'; e2' |] "pow_func" 
                                 builder
                      | A.Inv -> L.build_call linv_func [| tmp; e1'; e2' |] "__gmpz_invert"
                                 builder (* add handling for inv does not exist *)

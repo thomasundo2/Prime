@@ -1,0 +1,44 @@
+lint power(lint base, int n)
+{
+    return base /\ n;
+}
+
+int main()
+{
+    int n;
+    int smallest;
+    lint m;
+
+    /* fractions drop to 0 */
+    n = 3;
+    printl(2l /\ -1);
+    printl(10l /\ (n - 5));
+    printl((-3l) /\ -2);
+    printl(340282366920938463463374607431768211456l /\ -1);
+
+    /* 1 and -1 stay whole */
+    m = -1l;
+    printl(1l /\ -1);
+    printl(m /\ -1);
+    printl(m /\ -2);
+
+    /* 0 to a negative power divides by zero: no right answer, so it gives 0 */
+    printl(0l /\ -1);
+    printl(0l /\ -2);
+    printl(0l /\ 0);
+
+    /* the smallest int */
+    smallest = -2147483647 - 1;
+    printl(2l /\ smallest);
+    printl(m /\ smallest);
+
+    /* zero and positive powers are unchanged */
+    printl(power(2l, 10));
+    printl(power(2l, 0));
+    printl(power(2l, -10));
+    printl(power(m, 3));
+
+    /* the result works like any other lint */
+    printl(2l /\ -1 + 5l);
+    return 0;
+}
