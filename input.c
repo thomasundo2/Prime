@@ -25,7 +25,8 @@ char *decode(mpz_t in)
 {
     int i;
     char *lintStr = mpz_get_str(NULL, 10, in);
-    int padLen = 3 - (strlen(lintStr) % 3);
+    // no padding needed when the length is already a multiple of 3
+    int padLen = (3 - (strlen(lintStr) % 3)) % 3;
     char *tmp = (char *) malloc(strlen(lintStr)+padLen+1); // will leak unless freed
     for (i = 0; i < padLen; i++)
         tmp[i] = '0';

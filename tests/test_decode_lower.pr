@@ -1,0 +1,13 @@
+int main()
+{
+    /* first character code is 100 or more: no padding needed */
+    prints(decode(encode("hello")));
+    prints(decode(encode("dog"))); /* d is 100 */
+    prints(decode(encode("zebra crossing")));
+    prints(decode(104105l));
+
+    /* first character code is under 100: one zero of padding */
+    prints(decode(encode("cat"))); /* c is 99 */
+    prints(decode(encode("Hello")));
+    return 0;
+}
