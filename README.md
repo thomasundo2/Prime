@@ -59,6 +59,8 @@ Run any of these with `test_file.sh`, for example `./test_file.sh demos/rsa`.
 # 2026 Update
 In 2026, I (Nikhil) reviewed the original code, fixed 20 issues and grew the test suite from 73 tests to 104. This was done after the course, separately from the team's 2021 submission. Each commit describes the problem, the fix and its tests.
 
+I used an SI assistant for this December 2026 update, and reviewed and approved each change myself.
+
 - **Large integers:** `lint` math now works inside and after loops and `if` statements, and long loops no longer run out of stack. Fixed negative powers, `tolint` on negative numbers, `x = x`, and `&&` and `||` on very large values.
 - **Points and curves:** fixed some additions that wrongly gave the point at infinity. Each point now keeps its own curve, curves can be passed to functions, and points can be multiplied by zero and negative numbers.
 - **Faster point multiplication:** uses double-and-add, so 256-bit keys are practical. This was considered in 2021 but left out because of the project timeline.
