@@ -268,6 +268,17 @@ let check_function func =
 	SFor(expr e1, check_int_expr e2, expr e3, check_stmt st)
   | While(p, s) -> SWhile(check_int_expr p, check_stmt s)
   in
+
+  (* Does every path through this statement end in a return? *)
+  let rec returns = function
+      Return _      -> true
+    | Block sl      -> List.exists returns sl
+    | If(_, b1, b2) -> returns b1 && returns b2
+    | _             -> false (* a loop may not run at all *)
+  in
+  if func.name <> "main" && not (returns (Block func.body)) then
+    raise (Failure ("function " ^ func.name ^ " may finish without returning a value"));
+
   { styp = func.typ;
     sname = func.name;
     sparams = func.params;

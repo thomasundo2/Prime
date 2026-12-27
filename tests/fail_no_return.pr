@@ -1,0 +1,12 @@
+lint maybe(int a)
+{
+    if (a) {
+        return 1l;
+    } /* else return expected */
+}
+
+int main()
+{
+    printl(maybe(0));
+    return 0;
+}
