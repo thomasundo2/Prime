@@ -1,0 +1,71 @@
+/* the loop body always returns, so the step never runs */
+int first(int start, int end)
+{
+    int i;
+    for (i = start; i < end; i = i + 1) {
+        return i;
+    }
+    return -1;
+}
+
+int no_braces(int n)
+{
+    int i;
+    for (i = 0; i < n; i = i + 1)
+        return i + 10;
+    return -1;
+}
+
+int inner_loop(int n)
+{
+    int i;
+    int j;
+    for (i = 1; i < n; i = i + 1) {
+        for (j = 5; j < n; j = j + 1) {
+            return i * 100 + j;
+        }
+    }
+    return -1;
+}
+
+/* the return is inside an if, so the step does run */
+int find(int n)
+{
+    int i;
+    for (i = 0; i < n; i = i + 1) {
+        if (i * i == n) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+lint first_lint(lint a, lint b, int n)
+{
+    int i;
+    for (i = 0; i < n; i = i + 1) {
+        return a;
+    }
+    return b;
+}
+
+int main()
+{
+    int i;
+
+    print(first(4, 9));
+    print(first(9, 4));
+    print(no_braces(3));
+    print(inner_loop(9));
+    print(inner_loop(4));
+    print(find(49));
+    print(find(50));
+    printl(first_lint(7l, 8l, 3));
+    printl(first_lint(7l, 8l, 0));
+
+    /* ordinary loops still run to the end */
+    for (i = 0; i < 3; i = i + 1) {
+        print(i);
+    }
+    return 0;
+}
