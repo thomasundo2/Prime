@@ -1,0 +1,25 @@
+int main()
+{
+    lint seed;
+    lint max;
+    lint r;
+
+    max = 1000l;
+
+    /* a seed of 0 uses the clock, but the variable stays 0 */
+    seed = 0l;
+    r = random(seed, max);
+    printl(seed);
+    print(r >= 0l);
+    print(r < max);
+    r = random(seed, max);
+    printl(seed);
+
+    /* any other seed is unchanged and gives the same number each time */
+    seed = 42l;
+    print(random(seed, max) == random(seed, max));
+    print(random(seed, max) == random(42l, max));
+    printl(seed);
+    printl(max);
+    return 0;
+}

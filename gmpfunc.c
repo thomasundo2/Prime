@@ -16,22 +16,23 @@ void printl(mpz_t n)
 int rand_func(mpz_t rnd, mpz_t seed, mpz_t max)
 {
     /*rand() into mpzt*/
-    //mpz_t newseed;
-    //mpz_init(newseed);
-    if(mpz_sgn(seed) == 0)
+    mpz_t newseed; /* a copy, so the caller's seed doesn't change */
+    mpz_init_set(newseed, seed);
+    if(mpz_sgn(newseed) == 0)
     {
         srand(time(0));
-        mpz_set_ui(seed, rand());
+        mpz_set_ui(newseed, rand());
     }
 
     gmp_randstate_t state; /*intialize state */
 
     gmp_randinit_mt(state); /* set set state to use the Mersenne Twister Algorithm */
-    gmp_randseed(state, seed); /*seed the state using user input*/
+    gmp_randseed(state, newseed); /*seed the state using user input*/
 
     mpz_urandomm(rnd, state, max); /*generate random int*/
 
     gmp_randclear(state);
+    mpz_clear(newseed);
     return(0);
 }
 
