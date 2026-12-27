@@ -1,0 +1,110 @@
+/* lint assignment, including x = x, inside nested loops and ifs */
+lint pick(int n, lint x, lint y, lint z)
+{
+    lint r;
+    r = z;
+    if (n > 0) {
+        if (n > 10) {
+            r = x;
+            r = r;
+        } else {
+            r = y;
+            r = r;
+        }
+    } else {
+        r = r;
+    }
+    return r;
+}
+
+/* each call has its own variables */
+lint deep(lint a, int n)
+{
+    lint x;
+    x = a;
+    x = x;
+    if (n == 0) {
+        return x;
+    }
+    return deep(x, n - 1);
+}
+
+/* leaves both loops early */
+lint leave(lint a, lint b)
+{
+    int i;
+    int j;
+    for (i = 0; i < 5; i = i + 1) {
+        j = 0;
+        while (j < 5) {
+            if (i * j == 6) {
+                a = a;
+                return a;
+            }
+            j = j + 1;
+        }
+    }
+    return b;
+}
+
+int main()
+{
+    lint a;
+    lint b;
+    lint c;
+    lint t;
+    int i;
+    int j;
+
+    a = 111111111111111111111l;
+    b = 222222222222222222222l;
+    c = 333333333333333333333l;
+
+    printl(pick(20, a, b, c));
+    printl(pick(5, a, b, c));
+    printl(pick(0, a, b, c));
+    printl(deep(a, 50));
+    printl(leave(b, c));
+
+    /* for inside for: swaps a and b 5 times */
+    for (i = 0; i < 3; i = i + 1) {
+        for (j = 0; j < 3; j = j + 1) {
+            if ((i + j) % 2 == 0) {
+                t = a;
+                a = b;
+                b = t;
+            } else {
+                a = a;
+                b = b;
+            }
+        }
+    }
+    printl(a);
+    printl(b);
+
+    /* for inside while: moves all three along 8 times */
+    i = 0;
+    while (i < 4) {
+        for (j = 0; j < 2; j = j + 1) {
+            t = a;
+            a = b;
+            b = c;
+            c = c = t;
+        }
+        i = i + 1;
+    }
+    printl(a);
+    printl(b);
+    printl(c);
+
+    /* while inside for, a million times: must not run out of stack */
+    for (i = 0; i < 1000; i = i + 1) {
+        j = 0;
+        while (j < 1000) {
+            a = a;
+            j = j + 1;
+        }
+    }
+    printl(a);
+    return 0;
+}

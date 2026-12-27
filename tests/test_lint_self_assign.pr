@@ -1,0 +1,62 @@
+lint g;
+
+lint same(lint a)
+{
+    a = a;
+    return a;
+}
+
+int change(lint a)
+{
+    a = 1l;
+    printl(a);
+    return 0;
+}
+
+int main()
+{
+    lint x;
+    lint y;
+    int i;
+
+    x = 123456789012345678901234567890l;
+    x = x;
+    printl(x);
+
+    /* the inner assignment gives y back, so this ends with y = y */
+    y = 9l;
+    y = x = y;
+    printl(x);
+    printl(y);
+
+    x = -5l;
+    x = x;
+    printl(x);
+    x = 0l;
+    x = x;
+    printl(x);
+
+    /* globals and parameters */
+    g = 340282366920938463463374607431768211456l;
+    g = g;
+    printl(g);
+    printl(same(g));
+
+    /* a copy does not change with the original */
+    x = 7l;
+    y = x;
+    x = 8l;
+    printl(x);
+    printl(y);
+    change(y);
+    printl(y);
+
+    /* in a loop */
+    for (i = 0; i < 3; i = i + 1) {
+        g = g;
+        x = g;
+    }
+    printl(g);
+    printl(x);
+    return 0;
+}

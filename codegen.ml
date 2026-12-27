@@ -338,9 +338,12 @@ let translate (globals, functions) =
                         | A.Poly -> L.build_in_bounds_gep (lookup s) [| zero |] s builder
                         | _       -> L.build_load (lookup s) s builder)
       | SAssign (s, ((A.Lint, _) as e1)) -> let e1' = expr builder e1 in
-                (* Here we have a pointer to mpz val *)
-                ignore(L.build_call linitdup_func
-                [| L.build_in_bounds_gep (lookup s) [| zero |] s builder; e1' |] "" builder); e1'
+                (* Copy to a temporary first, so x = x doesn't overwrite x before
+                   reading it. Allocated in the entry block so loops reuse it *)
+                let entry = L.builder_at context (L.instr_begin (L.entry_block the_function)) in
+                let tmp = L.build_alloca mpz_t "assign_tmp" entry in
+                ignore(L.build_call linitdup_func [| tmp; e1' |] "" builder);
+                ignore(L.build_store (L.build_load tmp "" builder) (lookup s) builder); e1'
       | SAssign (s, ((A.Point, _) as e1))  ->
           (* For point lits that already have stack allocated, we get element pointer then store *)
           let e1' = expr builder e1 in
