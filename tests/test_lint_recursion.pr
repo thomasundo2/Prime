@@ -1,0 +1,75 @@
+/* each call must keep its own temporaries while the calls inside it run */
+lint factorial(int n)
+{
+    if (n < 2) {
+        return 1l;
+    }
+    return tolint(n) * factorial(n - 1);
+}
+
+/* two calls in one sum */
+lint fibonacci(int n)
+{
+    if (n < 2) {
+        return tolint(n);
+    }
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+/* maths before, between and after the calls */
+lint tree(lint a, int depth)
+{
+    if (depth == 0) {
+        return a * a;
+    }
+    return (a + 1l) * tree(a + 2l, depth - 1) - tree(a * 3l, depth - 1) % (a + 7l);
+}
+
+/* two functions that call each other */
+lint ping(lint a, int n)
+{
+    if (n == 0) {
+        return a;
+    }
+    return pong(a * 2l, n - 1) + 1l;
+}
+
+lint pong(lint a, int n)
+{
+    if (n == 0) {
+        return a;
+    }
+    return ping(a + 3l, n - 1) * 2l;
+}
+
+pt times(int n, pt p)
+{
+    if (n == 1) {
+        return p;
+    }
+    return p + times(n - 1, p);
+}
+
+int main()
+{
+    pt p;
+    int i;
+
+    printl(factorial(30));
+    printl(fibonacci(20));
+    printl(tree(5l, 6));
+    printl(ping(1l, 20));
+
+    p = [2l, 12l] & [(0l, 7l) : 43l];
+    printpt(times(20, p));
+    print(times(20, p) == 20l * p);
+
+    /* recursion inside a loop */
+    for (i = 1; i < 6; i = i + 1) {
+        printl(factorial(i) + fibonacci(i));
+    }
+
+    /* 5,000 calls deep */
+    print(factorial(5000) / factorial(4999) == 5000l);
+    return 0;
+}

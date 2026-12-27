@@ -1,0 +1,71 @@
+/* Each loop is long enough to run out of stack (usually 8 MB) if its
+   temporary takes new space on every step instead of being reused */
+lint next(lint a)
+{
+    return a;
+}
+
+pt same(pt p)
+{
+    return p;
+}
+
+int main()
+{
+    lint x;
+    lint one;
+    curve c;
+    pt p;
+    pt first;
+    int i;
+
+    /* lint literals and results */
+    x = 0l;
+    for (i = 0; i < 600000; i = i + 1) {
+        x = x + 1l;
+    }
+    printl(x);
+
+    /* tolint */
+    for (i = 0; i < 600000; i = i + 1) {
+        x = tolint(i);
+    }
+    printl(x);
+
+    /* encode */
+    for (i = 0; i < 600000; i = i + 1) {
+        x = encode("A");
+    }
+    printl(x);
+
+    /* functions that return a lint */
+    x = 5l;
+    for (i = 0; i < 600000; i = i + 1) {
+        x = next(x);
+    }
+    printl(x);
+
+    /* curves */
+    one = 1l;
+    x = 7l;
+    for (i = 0; i < 200000; i = i + 1) {
+        c = [(one, one) : x];
+    }
+    printc(c);
+
+    /* points: the first one must not change when the space is reused */
+    p = [one, x] & c;
+    first = p;
+    for (i = 0; i < 200000; i = i + 1) {
+        p = [x, one] & c;
+    }
+    printpt(p);
+    printpt(first);
+
+    /* functions that return a pt */
+    for (i = 0; i < 200000; i = i + 1) {
+        p = same(first);
+    }
+    printpt(p);
+    return 0;
+}

@@ -296,12 +296,19 @@ let translate (globals, functions) =
                    with Not_found -> StringMap.find n global_vars
     in
 
+    (* Reserve stack space for a temporary at the start of the function, which
+       runs once. Reserving it where it's used takes more on every loop step *)
+    let entry_alloca t name =
+      let entry = L.builder_at context (L.instr_begin (L.entry_block the_function)) in
+      L.build_alloca t name entry
+    in
+
     (* Helper function to deal with unassigned lint lits
        Takes the current builder, so the code goes where the lint is used
        Returns: mpz_t pointer to be used for function args *)
     let llit_helper builder i =
       let lstr = L.build_global_stringptr i "string" builder
-      and space = L.build_alloca (ltype_of_typ A.Lint) "" builder in
+      and space = entry_alloca (ltype_of_typ A.Lint) "" in
       let calls = ignore(L.build_call linit_func
         [| L.build_in_bounds_gep space [| L.const_int i32_t 0 |] "" builder; lstr; L.const_int i32_t 10 |]
         "__gmpz_init_set_str" builder);
@@ -324,13 +331,13 @@ let translate (globals, functions) =
           let e1' = expr builder i
           and e2' = expr builder j
           and e3' = expr builder p
-          and space = L.build_alloca point_t "tmp_pt" builder
+          and space = entry_alloca point_t "tmp_pt"
           in ignore(L.build_call init_point_func [| space; e1' ; e2'; e3' |] "Point" builder); space
       | SPolylit (i, j, m) -> (* call our struct initialiser passing in loc of initialisation *)
           let e1' = expr builder i
           and e2' = expr builder j
           and e3' = expr builder m
-          and space = L.build_alloca poly_t "tmp_poly" builder
+          and space = entry_alloca poly_t "tmp_poly"
           in ignore(L.build_call init_poly_func [| space; e1' ; e2'; e3' |] "Poly" builder); space
       | SNoexpr       -> L.const_int i32_t 0
       | SId s         -> (match stype with (* Might be better just to have StructType adt? *)
@@ -340,9 +347,8 @@ let translate (globals, functions) =
                         | _       -> L.build_load (lookup s) s builder)
       | SAssign (s, ((A.Lint, _) as e1)) -> let e1' = expr builder e1 in
                 (* Copy to a temporary first, so x = x doesn't overwrite x before
-                   reading it. Allocated in the entry block so loops reuse it *)
-                let entry = L.builder_at context (L.instr_begin (L.entry_block the_function)) in
-                let tmp = L.build_alloca mpz_t "assign_tmp" entry in
+                   reading it *)
+                let tmp = entry_alloca mpz_t "assign_tmp" in
                 ignore(L.build_call linitdup_func [| tmp; e1' |] "" builder);
                 ignore(L.build_store (L.build_load tmp "" builder) (lookup s) builder); e1'
       | SAssign (s, ((A.Point, _) as e1))  ->
@@ -515,7 +521,7 @@ let translate (globals, functions) =
           | SLintlit i -> [| llit_helper builder i |]
           | _     -> [| expr builder ptr |]) "printl" builder
       | SCall ("tolint", [e]) -> (* allocate some lint space and init with value *)
-          let space = L.build_alloca mpz_t "tmp_lint" builder in
+          let space = entry_alloca mpz_t "tmp_lint" in
           let ptr   = L.build_in_bounds_gep space [| zero |] "" builder 
           and e'    = L.build_sext (expr builder e) i64_t "tolint_ext" builder in
           ignore(L.build_call lcast_func [| ptr; e' |] "__gmpz_init_set_si" builder); ptr
@@ -529,7 +535,7 @@ let translate (globals, functions) =
           L.build_call decode_func [| e' |] "decode" builder
       | SCall ("encode", [e]) ->
           let e' = expr builder e 
-          and ret_space = L.build_alloca mpz_t "" builder in
+          and ret_space = entry_alloca mpz_t "" in
           let ret_ptr = L.build_in_bounds_gep ret_space [| zero |] "" builder in
           ignore(L.build_call encode_func [| ret_ptr; e' |] "encode" builder); ret_ptr
       | SCall (f, args) ->
@@ -546,10 +552,10 @@ let translate (globals, functions) =
                         A.Void -> ""
                       | _ -> f ^ "_result") in
      let llargs = (match fdecl.styp with
-                    A.Lint -> let space = L.build_alloca mpz_t "sret_space" builder 
+                    A.Lint -> let space = entry_alloca mpz_t "sret_space"
                               in 
                               L.build_in_bounds_gep space [| zero |] "" builder :: llargs
-                  | A.Point -> let space = L.build_alloca point_t "sret_space" builder 
+                  | A.Point -> let space = entry_alloca point_t "sret_space"
                               in 
                               L.build_in_bounds_gep space [| zero |] "" builder :: llargs
                   | _      -> llargs) in
