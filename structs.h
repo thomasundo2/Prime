@@ -12,7 +12,7 @@ struct point
 {
 	mpz_t i;
 	mpz_t j;
-	struct poly *curve;
+	struct poly curve; /* each point keeps its own copy */
 };
 
 #endif

@@ -1,0 +1,64 @@
+/* rules that hold for points on any valid curve: prints 1 if they hold */
+int main()
+{
+    curve c;
+    curve d;
+    pt p;
+    pt q;
+    pt r;
+    pt sum;
+    pt neg;
+    pt s;
+    pt g;
+    pt h;
+
+    /* y^2 = x^3 + 7 (mod 43) */
+    c = [(0l, 7l) : 43l];
+    p = [2l, 12l] & c;
+    q = [12l, 31l] & c;
+    r = [42l, 7l] & c;
+
+    print(p + q == q + p);
+    print((p + q) + r == p + (q + r));
+    print(-(-p) == p);
+    print(-(p + r) == -p + -r);
+    print((p + r) + -r == p);
+    print((p + -p) + q == q);
+    print(q + (p + -p) == q);
+    print(3l * p + 5l * p == 8l * p);
+    print(2l * (3l * p) == 3l * (2l * p));
+
+    /* using a point does not change it */
+    sum = p + q;
+    neg = -p;
+    print(p == [2l, 12l] & [(0l, 7l) : 43l]);
+    print(q == [12l, 31l] & [(0l, 7l) : 43l]);
+
+    /* results keep their curve after the variable changes */
+    c = [(1l, 1l) : 7l];
+    print(sum == [21l, 25l] & [(0l, 7l) : 43l]);
+    print(neg == [2l, 31l] & [(0l, 7l) : 43l]);
+    print(sum + neg == q);
+
+    /* a second curve in use at the same time: y^2 = x^3 + 5x + 12 (mod 13) */
+    d = [(5l, 12l) : 13l];
+    s = [2l, 2l] & d;
+    print(s + s == [10l, 3l] & d);
+    print(p + p == [7l, 7l] & [(0l, 7l) : 43l]);
+
+    /* secp256k1, the curve used by Bitcoin */
+    d = [(0l, 7l) : 115792089237316195423570985008687907853269984665640564039457584007908834671663l];
+    g = [55066263022277343669578718895168534326250603453777594175500187360389116729240l,
+         32670510020758816978083085130507043184471273380659243275938904335757337482424l] & d;
+    h = 5l * g;
+    print((g + h) + -h == g);
+    print(2l * h + g == 11l * g);
+    print(7l * h == 5l * (7l * g));
+
+    /* and these must not be equal: prints 0 */
+    print(p == q);
+    print(p + q == p);
+    print(-p == p);
+    print([2l, 2l] & [(5l, 12l) : 13l] == [2l, 2l] & [(1l, 1l) : 7l]);
+    return 0;
+}

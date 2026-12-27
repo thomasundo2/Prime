@@ -1,0 +1,30 @@
+pt make_point()
+{
+    curve local;
+    local = [(5l, 12l) : 13l];
+    return [2l, 2l] & local;
+}
+
+int main()
+{
+    curve c;
+    pt p;
+    pt q;
+
+    c = [(5l, 12l) : 13l];
+    p = [2l, 2l] & c;
+
+    /* changing the curve variable must not change the point */
+    c = [(1l, 1l) : 7l];
+    printpt(p);
+    printpt(p + p);
+    printpt(-p);
+    print(p == [2l, 2l] & [(5l, 12l) : 13l]);
+
+    /* a point outlives the function that built its curve */
+    q = make_point();
+    printpt(q);
+    printpt(q + p);
+    printpt(3l * q);
+    return 0;
+}
